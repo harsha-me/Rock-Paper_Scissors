@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rock Paper Scissors</title>
+
+    <style>
+
+        body{
+            background: linear-gradient(135deg, #141e30, #243b55);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: white;
+        }
+
+        .container{
+            text-align: center;
+            background-color: rgba(255,255,255,0.08);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.4);
+            width: 350px;
+        }
+
+        h1{
+            margin-bottom: 25px;
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+
+        .buttons{
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        button{
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            transform: scale(1.08);
+        }
+
+        .rock{
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .paper{
+            background-color: #4ecdc4;
+            color: white;
+        }
+
+        .scissors{
+            background-color: #ffe66d;
+            color: black;
+        }
+
+        .reset{
+            background-color: #ffffff;
+            color: black;
+            margin-top: 15px;
+        }
+
+        .score-board{
+            margin-top: 20px;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .result{
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ffcc;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Rock Paper Scissors</h1>
+
+        <div class="buttons">
+
+            <button class="rock" onclick="userMove('rock')">
+                🪨 Rock
+            </button>
+
+            <button class="paper" onclick="userMove('paper')">
+                📄 Paper
+            </button>
+
+            <button class="scissors" onclick="userMove('scissors')">
+                ✂️ Scissors
+            </button>
+
+        </div>
+
+        <button class="reset" onclick="
+            score.wins = 0;
+            score.losses = 0;
+            score.ties = 0;
+
+            localStorage.removeItem('score');
+
+            updateScore();
+            document.querySelector('.result').innerHTML = 'Score Reset!';
+        ">
+            Reset Score
+        </button>
+
+        <div class="result">
+            Start the Game 🚀
+        </div>
+
+        <div class="score-board">
+            <p>Wins: <span id="wins">0</span></p>
+            <p>Losses: <span id="losses">0</span></p>
+            <p>Ties: <span id="ties">0</span></p>
+        </div>
+
+    </div>
+
+    <script>
+
+        let score = JSON.parse(localStorage.getItem('score')) || {
+            wins: 0,
+            losses: 0,
+            ties: 0
+        };
+
+        updateScore();
+
+        function userMove(playerPick){
+
+            let computerGuess = pickComputerMove();
+
+            let result = '';
+
+            if(playerPick === 'rock'){
+
+                if(computerGuess === 'rock'){
+                    result = 'Tie';
+                }
+                else if(computerGuess === 'paper'){
+                    result = 'You Lose';
+                }
+                else{
+                    result = 'You Win';
+                }
+
+            }
+
+            else if(playerPick === 'paper'){
+
+                if(computerGuess === 'rock'){
+                    result = 'You Win';
+                }
+                else if(computerGuess === 'paper'){
+                    result = 'Tie';
+                }
+                else{
+                    result = 'You Lose';
+                }
+
+            }
+
+            else if(playerPick === 'scissors'){
+
+                if(computerGuess === 'rock'){
+                    result = 'You Lose';
+                }
+                else if(computerGuess === 'paper'){
+                    result = 'You Win';
+                }
+                else{
+                    result = 'Tie';
+                }
+
+            }
+
+            if(result === 'You Win'){
+                score.wins++;
+            }
+            else if(result === 'You Lose'){
+                score.losses++;
+            }
+            else{
+                score.ties++;
+            }
+
+            localStorage.setItem('score', JSON.stringify(score));
+
+            document.querySelector('.result').innerHTML =
+                `Computer chose <b>${computerGuess}</b> → ${result}`;
+
+            updateScore();
+        }
+
+        function updateScore(){
+
+            document.getElementById('wins').innerHTML = score.wins;
+            document.getElementById('losses').innerHTML = score.losses;
+            document.getElementById('ties').innerHTML = score.ties;
+
+        }
+
+        function pickComputerMove(){
+
+            const randomNum = Math.random();
+
+            if(randomNum >= 0 && randomNum < 1/3){
+                return 'rock';
+            }
+            else if(randomNum >= 1/3 && randomNum < 2/3){
+                return 'paper';
+            }
+            else{
+                return 'scissors';
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
